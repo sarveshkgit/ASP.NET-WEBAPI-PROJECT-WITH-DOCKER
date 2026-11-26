@@ -1,0 +1,17 @@
+﻿
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build output
+bin/
+obj/
+
+# Private keys
+*.pem
+*.key
+
+# Environment and secret files
+.env
+.env.*
