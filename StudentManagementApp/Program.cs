@@ -1,3 +1,4 @@
+using Amazon.S3;
 using StudentManagementApp.Data;
 using StudentManagementApp.Data.Repository;
 using StudentManagementApp.Models.Interfaces;
@@ -17,6 +18,12 @@ builder.Services.AddControllers();
 // Swagger Configuration
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// 1. Load AWS configuration (from appsettings.json, environment variables, etc.)
+builder.Services.AddDefaultAWSOptions(builder.Configuration.GetAWSOptions());
+
+// 2. Register the S3 client for Dependency Injection
+builder.Services.AddAWSService<IAmazonS3>();
 
 var app = builder.Build();
 
